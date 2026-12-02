@@ -15,8 +15,8 @@ export default function Page() {
     <main className="pg" id="main">
       <PageHero
         eyebrow="Get in touch"
-        title={["Tell us who", "you need"]}
-        intro={`Tell us the role, the shifts, the pay range and the license, certification or clearance it needs. Every request goes to ${CONTACT.name}, ${CONTACT.title}.`}
+        title={["Discuss your project", "or teaming opportunity"]}
+        intro={`Tell us about your upcoming proposal, active contract, or operational needs. ${CONTACT.name}, ${CONTACT.title}, is your point of contact for business inquiries.`}
       />
       <section className="pg-sec pg-sec--tight">
         <div className="pg-wrap pg-contact">

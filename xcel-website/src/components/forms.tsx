@@ -25,18 +25,22 @@ function useStatus() {
 }
 const Status = ({ msg }: { msg: string }) => (msg ? <p className="pg-small" role="status">{msg}</p> : null);
 const Opt = ({ v }: { v: string }) => <option>{v}</option>;
+const Pick = () => <option value="" disabled>Select an option</option>;
 
 /* ---------- contact: request staff / book a call / looking for work ---------- */
 export function ContactForms() {
   const q = useSearchParams();
   const [tab, setTab] = useState<"req" | "call" | "job">("req");
+  const [inq, setInq] = useState("");
   const req = useStatus();
   const call = useStatus();
   const tabs = [
-    ["req", "Request staff"],
-    ["call", "Book a call"],
-    ["job", "I'm looking for work"],
+    ["req", "Business inquiries"],
+    ["call", "Schedule a call"],
+    ["job", "Career opportunities"],
   ] as const;
+  const staffing = inq === "Staff augmentation";
+  const hours = staffing || inq === "Contract delivery"; // work that calls for specific hours or shifts
   return (
     <div>
       <div className="tabs" role="tablist" data-r="0">
@@ -47,7 +51,7 @@ export function ContactForms() {
         ))}
       </div>
 
-      <form className="pg-form pg-panel" id="t-req" role="tabpanel" aria-labelledby="tb-req" hidden={tab !== "req"} onSubmit={(e) => req.done(e, "Your request")}>
+      <form className="pg-form pg-panel" id="t-req" role="tabpanel" aria-labelledby="tb-req" hidden={tab !== "req"} onSubmit={(e) => { req.done(e, "Your inquiry"); setInq(""); }}>
         <div className="f2">
           <label>Organization<input name="org" required autoComplete="organization" defaultValue={q.get("org") ?? ""} /></label>
           <label>Your name<input name="name" required autoComplete="name" /></label>
@@ -58,25 +62,25 @@ export function ContactForms() {
         </div>
         <div className="f2">
           <label>Phone<input name="phone" type="tel" autoComplete="tel" /></label>
-          <label>Type of staff<select name="type">{R.types.map((v) => <Opt key={v} v={v} />)}</select></label>
+          <label>Type of inquiry<select name="inquiry" value={inq} onChange={(e) => setInq(e.target.value)}><Pick />{R.inquiries.map((v) => <Opt key={v} v={v} />)}</select></label>
         </div>
         <div className="f2">
-          <label>Number of people<select name="count">{R.headcount.map((v) => <Opt key={v} v={v} />)}</select></label>
-          <label>Contract type<select name="contract">{R.contracts.map((v) => <Opt key={v} v={v} />)}</select></label>
+          <label>Service area<select name="area" defaultValue=""><Pick />{R.areas.map((v) => <Opt key={v} v={v} />)}</select></label>
+          <label>Opportunity stage<select name="stage" defaultValue=""><Pick />{R.stages.map((v) => <Opt key={v} v={v} />)}</select></label>
         </div>
+        <label>Project overview<textarea name="overview" placeholder="Briefly describe the scope of work and the support you need." defaultValue={q.get("role") ? `Role: ${q.get("role")}` : ""} /></label>
+        {hours ? (
+          <div className="f2">
+            {staffing ? <label>Estimated team size <span className="opt">optional</span><select name="count" defaultValue=""><Pick />{R.headcount.map((v) => <Opt key={v} v={v} />)}</select></label> : null}
+            {hours ? <label>Coverage requirements<input name="coverage" placeholder="e.g. nights, 3×12, on-site hours" /></label> : null}
+          </div>
+        ) : null}
         <div className="f2">
-          <label>Shifts and schedule<input name="shifts" placeholder="e.g. nights, 3×12" /></label>
-          <label>Pay range <span className="opt">optional</span><input name="pay" /></label>
+          <label>Place of performance<input name="place" placeholder="e.g. Baltimore, MD; remote or hybrid" /></label>
+          <label>Key dates<input name="dates" placeholder="e.g. proposal due, award date, start date" /></label>
         </div>
-        <div className="f2">
-          <label>License, certification or clearance<input name="cred" placeholder="e.g. active RN, TS/SCI" /></label>
-          <label>Work location<select name="loc">{R.locations.map((v) => <Opt key={v} v={v} />)}</select></label>
-        </div>
-        <div className="f2">
-          <label>Start date<input name="start" type="date" /></label>
-          <label>Notes<input name="notes" defaultValue={q.get("role") ? `Role: ${q.get("role")}` : ""} /></label>
-        </div>
-        <button className="btn" type="submit">Send request<Arrow /></button>
+        <label>Required credentials or clearances <span className="opt">if applicable</span><input name="cred" placeholder="e.g. active RN, TS/SCI" /></label>
+        <button className="btn" type="submit">Send inquiry<Arrow /></button>
         <Status msg={req.msg} />
       </form>
 

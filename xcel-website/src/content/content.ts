@@ -377,8 +377,8 @@ export const ABOUT = {
 
 /* staffing request form: mirrors the intake call (Q5). Goes to Barry (not wired yet). */
 export const REQUEST_FORM = {
-  types: ["Nursing & clinical", "Behavioral health & social services", "Healthcare admin & billing", "IT", "Finance", "Cybersecurity", "Other"],
-  locations: ["Maryland", "Washington, DC", "Virginia", "Remote"],
-  contracts: ["Contract", "Contract-to-hire", "Direct hire", "Staff augmentation / task order"],
+  inquiries: ["Teaming opportunity", "Proposal support", "Contract delivery", "Staff augmentation", "General inquiry"],
+  areas: ["Healthcare & human services", "IT & cybersecurity", "Program management", "Finance & administration", "Other"],
+  stages: ["Early planning", "Proposal in development", "Awaiting award", "Active contract"],
   headcount: ["1", "2–5", "6–20", "20+"],
 };

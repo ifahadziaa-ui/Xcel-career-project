@@ -241,8 +241,9 @@ html[data-motion="paused"] .pg-hero [data-r], html[data-motion="paused"] [data-r
 @media (width < 896px) { .pg-contact { grid-template-columns: 1fr; } }
 /* space held for Contact's form, which renders in the browser (it reads the address bar), measured from the
    rendered tabs and request form so the footer does not jump when it arrives */
-.pg-form-hold { min-height: 47rem; }
-@media (width < 700px) { .pg-form-hold { min-height: 84rem; } }
+.pg-form-hold { min-height: 51rem; } /* the Contact form and its tabs, measured at every width */
+@media (width < 700px) { .pg-form-hold { min-height: 77rem; } }
+@media (width < 500px) { .pg-form-hold { min-height: 79.5rem; } }
 
 
 /* ---------- jobs ---------- */
