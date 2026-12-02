@@ -32,7 +32,7 @@ export default function Page() {
             <JobBoard jobs={JOBS} />
           ) : (
             <div className="pg-panel" data-r="1">
-              <h3 className="pg-h3">New jobs will be updated soon.</h3>
+              <h3 className="pg-h3">Check back soon for new opportunities.</h3>
               <p className="pg-small">There are no openings listed right now. Submit your résumé below and we will contact you when a role that matches your background opens.</p>
             </div>
           )}

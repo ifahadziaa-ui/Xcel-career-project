@@ -193,7 +193,8 @@ html[data-motion="paused"] .pg-hero [data-r], html[data-motion="paused"] [data-r
 .pg-photo > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; } /* faces sit in the upper half of the portraits */
 .pg-team h3 { font-family: var(--font-display); font-weight: 500; font-size: var(--pg-card-title); }
 .pg-team p { margin-top: var(--sp-1); font-size: var(--pg-small); color: var(--foreground-subtle); }
-@media (width < 700px) { .pg-team { grid-template-columns: 1fr 1fr; } }
+.pg-team .pg-bio { margin-top: var(--sp-3); line-height: 1.6; color: var(--foreground-soft); }
+@media (width < 700px) { .pg-team { grid-template-columns: 1fr; max-width: 28rem; margin-inline: auto; } } /* each person carries a bio, so one column on phones */
 
 /* steps */
 .pg-steps { display: grid; gap: var(--sp-4); }

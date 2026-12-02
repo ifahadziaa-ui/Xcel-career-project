@@ -190,12 +190,12 @@ export const PROCESS_SPLIT =
 /* ---------- 05 Open roles ----------
    Empty on purpose: the sample listings were removed on 25 Nov 2026 and new jobs will be added
    when the client confirms the source (applicant tracking system or a jobs admin [CONFIRM]).
-   Every page that lists jobs shows "New jobs will be updated soon" while this is empty.
+   Every page that lists jobs shows "Check back soon for new opportunities" while this is empty.
    need: the one requirement that matters most for the role [label, value].
    Descriptions describe the role only: no pay, no client names, nothing invented. */
 export type Job = { id: string; fn: string; title: string; where: string; need: string[]; type: string; art: string; desc: string; reqs: string[] };
 export const JOBS: Job[] = [];
-export const JOBS_NOTE = "New jobs will be updated soon.";
+export const JOBS_NOTE = "Check back soon for new opportunities.";
 
 /* ---------- 06 Capability statement (replaces Transition Into Tech, on hold [CONFIRM]) ---------- */
 export const CAPABILITY = {
@@ -252,9 +252,24 @@ export const CONTACT = {
 };
 
 export const LEADERSHIP = [
-  { name: "Catherine Lee", role: "CEO", photo: { src: "/assets/img/team-catherine-lee.webp", w: 480, h: 600 } },
-  { name: "Sylvia Finley", role: "Director of Healthcare and Clinical Services", photo: { src: "/assets/img/team-sylvia-finley.webp", w: 800, h: 1000 } },
-  { name: "Barry Klasson", role: "Director of Business Development and Client Services", photo: { src: "/assets/img/team-barry-klasson-2.webp", w: 800, h: 1000 } },
+  {
+    name: "Catherine Lee",
+    role: "Founder & Chief Executive Officer",
+    bio: "Catherine founded Xcel Careers in 2014, providing healthcare staffing services to companies across the Washington, D.C. area. Over the years, she expanded the company’s work into the federal civilian, defense, and intelligence sectors. Today, she leads Xcel’s healthcare and government business, including workforce support for military mission systems.",
+    photo: { src: "/assets/img/team-catherine-lee.webp", w: 480, h: 600 },
+  },
+  {
+    name: "Sylvia Finley",
+    role: "Director, Healthcare & Clinical Services",
+    bio: "Sylvia brings more than 35 years of healthcare management experience across administration and finance, and holds a Bachelor of Science in Psychology. At Xcel Careers, she works with healthcare clients to build staffing plans that meet patient care needs and fit their operating budgets.",
+    photo: { src: "/assets/img/team-sylvia-finley.webp", w: 800, h: 1000 },
+  },
+  {
+    name: "Barry Klasson",
+    role: "Director, Growth & Client Partnerships",
+    bio: "Barry brings more than 15 years of experience in talent acquisition and business development, including serving as Vice President of Business Development at Atlantic Partners Corporation. His background spans healthcare recruiting, client account management, and partnerships with prime vendors. At Xcel Careers, he works with clients and contracting partners to understand their workforce needs and identify opportunities to work together.",
+    photo: { src: "/assets/img/team-barry-klasson-2.webp", w: 800, h: 1000 },
+  },
 ];
 
 /* =====================================================================

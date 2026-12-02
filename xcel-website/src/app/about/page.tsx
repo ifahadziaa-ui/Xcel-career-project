@@ -72,7 +72,8 @@ export default function Page() {
                   <Ph what={p.name} note="Headshot to come" />
                 )}
               </div>
-              <h3>{p.name}</h3><p>{p.role}</p>
+              <h3>{p.name}</h3><p className="pg-role">{p.role}</p>
+              <p className="pg-bio">{p.bio}</p>
             </li>
           ))}
         </ul>
