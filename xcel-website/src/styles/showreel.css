@@ -283,7 +283,7 @@ html[data-motion="paused"] .sr-gcard::before, html[data-motion="paused"] .sr-gca
 .sr-h-top {
   position: absolute; left: 4vmin; top: 4vmin; z-index: 4;
   display: flex; flex-direction: column; align-items: flex-start;
-  font-size: calc(var(--sr-heading-1) * 0.55); line-height: 0.9; font-weight: 400; color: #fff; white-space: nowrap; /* the client's heading is longer than "300,000+" */
+  font-size: calc(var(--sr-heading-1) * 0.55); line-height: 0.9; font-weight: 400; color: #fff; white-space: nowrap; /* the client's heading is longer than "700,000+" */
 }
 .sr-sphere-cta {
   align-self: flex-start; margin-top: 0.6vmin; pointer-events: auto; border-radius: 8px; padding: 1.8vmin 3vmin; font-size: max(14px, 2vmin); line-height: 1.2;

@@ -105,7 +105,7 @@ const INTENTS = {
     kw: [" screen", " match", " source", "onboard", "payroll", "timesheet"],
   },
   customers: {
-    strong: ["customers", "clients", "worked with", "past performance", "who have you", "references", "montgomery", "prince george", "raytheon", "pearson", "capstone", "indeed", " nga "],
+    strong: ["customers", "clients", "worked with", "past performance", "who have you", "references", "baltimore", "prince george", "raytheon", "pearson", "capstone", "indeed", " nga "],
     kw: ["government", "agencies", "companies", "county"],
   },
   services: {
@@ -231,7 +231,7 @@ function reply(id, t = " ", arg = "") {
     case "licensing":
       return { say: "We guide candidates through credentialing, licensing and clearance steps as part of placement, at no cost. For the rules on your specific license, your state board has the final word, and a recruiter can tell you exactly what a role requires.", chips: [CHIP.health, CHIP.contact] };
     case "clearance":
-      return { say: `We fill cleared IT and cyber roles up to **TS/SCI with Full Scope Poly**, and we've made ${STICKERS.ring.value} placements for DoD and Intelligence Community clients.`, chips: [CHIP.cleared, CHIP.request] };
+      return { say: `We fill cleared IT and cyber roles up to **TS/SCI with Full Scope Poly**, and we've placed ${STICKERS.placed.value} federal government contractors.`, chips: [CHIP.cleared, CHIP.request] };
     case "speed":
       return { say: faqA("scale"), chips: [CHIP.request, CHIP.process] };
     case "contact":
@@ -324,10 +324,8 @@ function renderPart(p) {
     }
     case "stats":
       return `<div class="xc-in">${placard([
-        ["Experience", `${esc(STICKERS.paper.value)} years combined`],
-        ["Database", `${esc(STICKERS.accent.value)} candidates`],
-        ["Task order", `${esc(STICKERS.dark.value)} staffed in 45 days`, "xc-red"],
-        ["DoD & IC", `${esc(STICKERS.ring.value)} placements`],
+        ["Database", `${esc(STICKERS.database.value)} candidates`],
+        ["Federal", `${esc(STICKERS.placed.value)} contractors placed`],
       ])}</div>`;
     case "ticket": {
       const d = p.d;

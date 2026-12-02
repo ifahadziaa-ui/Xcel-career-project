@@ -22,7 +22,7 @@ const OLD_MAX = 2000;
 const PS = 1300;                       // the hub dive (gp 0.405 to 0.65) opens straight onto the "What we staff" strip; it pans from here
 const PF_DUR = 1450;                   // includes a hold on the Healthcare panel before the strip pans (about 2 s of video)
 const PF_END = PS + PF_DUR;            // 2800
-/* the network scene (the brain, "300,000+ profiles on file") now comes AFTER the strip: it is revealed
+/* the network scene (the brain, "700,000+ profiles on file") now comes AFTER the strip: it is revealed
    as the strip leaves, and holds until the closing beat opens over it (user, 15 Nov 2026) */
 const NET = 3270;                      // the brain is the last beat: it shows as the closing frame lifts away
 /* The prompt's ending (a camera flight through 14 placeholder tiles into a box that
@@ -327,7 +327,7 @@ function build(section) {
           </div>
         </div>
       </div></div>
-      <div class="sr-cta" id="sr-cta"><a href="#process">${esc(S.cta)}</a></div>
+      <div class="sr-cta" id="sr-cta"><a href="#jobs">${esc(S.cta)}</a></div>
     </div>
   </div>
   <section class="sr-portfolio" id="sr-portfolio" aria-label="What we staff"><div class="sr-pf-track" id="sr-pf-track">${pf}</div></section>`;

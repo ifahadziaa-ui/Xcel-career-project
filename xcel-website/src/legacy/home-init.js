@@ -3,7 +3,7 @@
    ENTRY: render content → build showreel → start motion → preloader.
    ===================================================================== */
 import {
-  CERT_LINE, CERTS, CREDENTIALS, CUSTOMERS, STEPS, PROCESS_SPLIT, JOBS, JOBS_NOTE,
+  CERT_LINE, CERTS, CREDENTIALS, CUSTOMERS, JOBS, JOBS_NOTE,
   CAPABILITY, STICKERS, LEDGER, FAQ, FAQ_NOTE, CONTACT,
 } from "@/content/content";
 import { ph, esc } from "./ph.js";
@@ -39,7 +39,6 @@ $("#certs-badges").innerHTML = CERTS.map((c, i) => `
   </li>`).join(""); // contract vehicles: not shown until the client confirms them
 // only logos the client has approved (Q20) are shown; every other customer is shown as a name tile
 const CUST_LOGO = {
-  "Montgomery County Government": { src: "assets/img/logo-montgomery.webp", alt: "Montgomery County, Maryland seal" },
   "Prince George's County Government (OIT)": { src: "assets/img/logo-pg-county.webp", alt: "Prince George's County, Maryland seal" },
   "Raytheon Technologies": { src: "assets/img/logo-raytheon.webp", alt: "Raytheon Technologies logo" },
   "Pearson": { src: "assets/img/logo-pearson.webp", alt: "Pearson logo" },
@@ -60,19 +59,6 @@ $("#customers").innerHTML = CUSTOMERS.map((c, i) => `
 
 const C = CREDENTIALS;
 $("#certs-note").textContent = `Maryland MBE, DBE and SBE · No. ${C.certNo} · since ${C.since} · UEI ${C.uei}`;
-
-/* ---------- 04 process steps ---------- */
-$("#steps").innerHTML = STEPS.map((s, i) => `
-  <li class="step-box">
-    <article class="step" data-m="step" data-i="${i}">
-      <div class="step-top"><p class="type-display step-num" aria-hidden="true">0${i + 1}</p></div>
-      <h3 class="type-display">${esc(s.title)}</h3>
-      <p class="txt">${esc(s.text)}</p>
-      <p class="type-caps stats">${s.stats.map(([k, v]) => `${esc(k)} <span class="v">${esc(v)}</span>`).join("   ")}</p>
-    </article>
-  </li>`).join("");
-
-$("#process-split").textContent = PROCESS_SPLIT;
 
 /* ---------- 05 open roles: five-card fan ---------- */
 $("#jobs-note").textContent = JOBS_NOTE;
@@ -140,19 +126,11 @@ $("#cap-pdf").setAttribute("href", CREDENTIALS.pdf);
 /* ---------- 07 record: stickers + ledger ---------- */
 // positions in cqw of the 1232-wide holder (desktop design coordinates)
 $("#stickers").innerHTML = `
-  <div class="stk stk--paper" style="--l:-0.49;--t:16.4;--w:34.9;--h:17.05;--r:4deg">
-    <div class="stk-in" data-m="sticker" data-i="0"><span class="acc-block"></span><span class="paper"></span>
-      <span class="stk-lbl">${esc(STICKERS.paper.label)}</span><span class="stk-val">${esc(STICKERS.paper.value)}</span></div>
+  <div class="stk stk--accent">
+    <div class="stk-in" data-m="sticker" data-i="0"><span class="stk-lbl">${esc(STICKERS.database.label)}</span><span class="stk-val">${esc(STICKERS.database.value)}</span></div>
   </div>
-  <div class="stk stk--accent" style="--l:37.3;--t:12.3;--w:30.84;--h:18.67;--r:-3deg">
-    <div class="stk-in" data-m="sticker" data-i="1"><span class="stk-lbl">${esc(STICKERS.accent.label)}</span><span class="stk-val">${esc(STICKERS.accent.value)}</span></div>
-  </div>
-  <div class="stk stk--dark" style="--l:68.26;--t:19.97;--w:19.48;--h:17.05;--r:3deg">
-    <div class="stk-in" data-m="sticker" data-i="2"><span class="stk-lbl">${esc(STICKERS.dark.label)}</span><span class="stk-val">${esc(STICKERS.dark.value)}</span></div>
-  </div>
-  <div class="stk stk--ring" style="--l:81.98;--t:1.46;--w:20.29;--h:20.29;--r:-9deg">
-    <div class="stk-in" data-m="sticker" data-i="3"><span class="ring-outer"></span><span class="ring-inner"></span>
-      <span class="stk-val">${esc(STICKERS.ring.value)}</span><span class="stk-lbl">${esc(STICKERS.ring.label)}</span></div>
+  <div class="stk stk--dark">
+    <div class="stk-in" data-m="sticker" data-i="1"><span class="stk-lbl">${esc(STICKERS.placed.label)}</span><span class="stk-val">${esc(STICKERS.placed.value)}</span></div>
   </div>`;
 $("#ledger").innerHTML = LEDGER.map((r, i) => `
   <li data-m="ledger" data-i="${i}">

@@ -57,23 +57,6 @@ export const HOME_HTML = `
 <!-- ============ 03 SHOWREEL: Prompt 1 scroll-driven 3D (built by js/showreel.js) ============ -->
 <section class="sr" id="services" aria-label="What we do"></section>
 
-<!-- ============ 04 PROCESS ============ -->
-<section class="p2sec process" id="process" aria-labelledby="process-title">
-  <div class="col center">
-    <p class="eyebrow type-caps"><span class="dot" aria-hidden="true"></span>how we staff</p>
-    <h2 class="hl type-display" id="process-title">
-      <span class="l l1" data-m="headline" data-i="0">From open role</span>
-      <span class="hl-row">
-        <span class="l" data-m="headline" data-i="1">to</span>
-        <span class="mark" data-m="mark">day one</span>
-      </span>
-    </h2>
-    <ol class="steps" id="steps"></ol>
-    <div class="note process-split"><p data-m="copy" id="process-split"></p></div>
-  </div>
-</section>
-
-
 <!-- ============ 05 OPEN ROLES: card fan ============ -->
 <section class="p2sec jobs" id="jobs" aria-labelledby="jobs-title">
   <div class="col">
@@ -111,12 +94,10 @@ export const HOME_HTML = `
 <!-- ============ 07 ON THE RECORD ============ -->
 <section class="p2sec record" id="record" aria-labelledby="record-title">
   <div class="col center">
-    <p class="eyebrow type-caps"><span class="dot" aria-hidden="true"></span>on the record</p>
     <h2 class="hl type-display" id="record-title">
-      <span class="l l1" data-m="headline" data-i="0">Everything is</span>
       <span class="hl-row">
-        <span class="l" data-m="headline" data-i="1">on the</span>
-        <span class="mark" data-m="mark">record</span>
+        <span class="l" data-m="headline" data-i="0">Our Track</span>
+        <span class="mark" data-m="mark">Record</span>
       </span>
     </h2>
     <div class="stickers" id="stickers"></div>

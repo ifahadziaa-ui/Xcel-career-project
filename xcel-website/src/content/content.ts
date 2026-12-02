@@ -46,7 +46,7 @@ export const CREDENTIALS = {
 /* status: "current" | "past"; years shown in the chatbot and ledger.
    [CONFIRM] logo permission, and whether NGA can be named publicly. */
 export const CUSTOMERS = [
-  { name: "Montgomery County Government", status: "current" },
+  { name: "Baltimore City", status: "current" }, // [CONFIRM] status (replaces Montgomery County Government, client 2 Dec 2026, to match the updated capability statement)
   { name: "Prince George's County Government (OIT)", status: "current" },
   { name: "Raytheon Technologies", status: "past", years: "through 2024" },
   { name: "Pearson", status: "past", years: "2021–2023" },
@@ -81,8 +81,8 @@ export const SHOWREEL = {
     { label: "Discuss your contract needs", href: "#contact", primary: true },
     { label: "Explore careers", href: "#jobs" },
   ],
-  team: ["MC", "PG"], // the two current customers, as initials: Montgomery County and Prince George's County
-  avatarsLabel: "Trusted by Montgomery and Prince George's Counties",
+  team: ["BC", "PG"], // the two current customers, as initials: Baltimore City and Prince George's County
+  avatarsLabel: "Trusted by Baltimore City and Prince George's County",
   heroRight: "Veteran-owned small business · CAGE 89AK6",
   // the opening card becomes the first carousel card (photo: a recruiter with a candidate)
   heroRotated: "Your goals.\nOur expertise.\nShared success.",
@@ -102,8 +102,8 @@ export const SHOWREEL = {
   sphereTop: ["Exceptional", "talent."],
   sphereBottom: ["Staffing", "augmentation."],
   sphereBody: [
-    "XcelCareers provides staffing augmentation solutions for healthcare organizations, government agencies, and businesses. Our database includes more than 300,000 professionals across healthcare, human services, IT, finance, and cybersecurity, including talent with security clearances up to TS/SCI.",
-    "We help you fill workforce gaps, support projects, and expand your team. Each engagement begins with understanding your needs, followed by targeted candidate selection, focused interviews, and applicable license, certification, reference, and background checks.",
+    "XcelCareers provides staff augmentation and government contract staffing for healthcare organizations, government agencies, and businesses. Our database includes more than 700,000 professionals across healthcare, human services, IT, finance, and cybersecurity — including cleared talent at every level of the cleared space.",
+    "We help you fill workforce gaps, support projects, and scale your team. Every engagement begins with understanding your needs, followed by targeted candidate selection, focused interviews, and verification of all applicable licenses, certifications, references, and background checks.",
   ],
   sphereCta: "Strengthen your workforce",
 
@@ -170,8 +170,8 @@ export const STEPS = [
   },
   {
     title: "Source & verify",
-    text: "We search our 300,000+ candidate database, interview the best matches and verify each license, reference and background check.",
-    stats: [["Database", "300K+"]],
+    text: "We search our 700,000+ candidate database, interview the best matches and verify each license, reference and background check.",
+    stats: [["Database", "700K+"]],
   },
   {
     title: "Shortlist",
@@ -207,16 +207,14 @@ export const CAPABILITY = {
   art: "Capability statement cover: first page of the healthcare-focused PDF",
 };
 
-/* ---------- 07 On the record ---------- */
+/* ---------- 07 Our track record (client, 2 Dec 2026: two figures only) ---------- */
 export const STICKERS = {
-  paper: { label: "Years of combined experience", value: "125+" },
-  accent: { label: "Candidates on file", value: "300K+" },
-  dark: { label: "Staffed in 45 days", value: "120+" },
-  ring: { label: "DoD & IC placements", value: "600+" },
+  database: { label: "Candidates in our company database", value: "700K+" },
+  placed: { label: "Federal government contractors placed", value: "600+" },
 };
 
 export const LEDGER = [
-  { date: "Current", title: "Montgomery County Government: health and human services staffing", ref: "Montgomery County, MD", stamp: "Active", rot: 6 },
+  { date: "Current", title: "Baltimore City", ref: "Baltimore City, MD", stamp: "Active", rot: 6 }, // [CONFIRM] status and scope (replaces Montgomery County Government, client 2 Dec 2026)
   { date: "Current", title: "Prince George's County Government: Office of Information Technology", ref: "Prince George's County, MD", stamp: "Active", rot: -4 },
   { date: "45 days", title: "120+ personnel staffed for a single task order", ref: "Task order", stamp: "Staffed", rot: 4 },
   { date: "Through 2024", title: "Raytheon Technologies: Codex", ref: "Defense", stamp: "Delivered", rot: -6 },
@@ -310,7 +308,7 @@ export const SERVICE_PAGES = {
       { t: "Direct hire", d: "We screen and present the short list; you hire." },
       { t: "Staff augmentation", d: "From one nurse to a full team." },
     ],
-    proof: [["120+", "personnel staffed for one task order in 45 days"], ["300K+", "candidate profiles on file"], ["125+", "years of combined experience"]],
+    proof: [["120+", "personnel staffed for one task order in 45 days"], ["700K+", "candidate profiles on file"], ["125+", "years of combined experience"]],
     ask: { title: ["One nurse.", "Or a full team."], lead: "Tell us the role, shifts and credential. We send a short list of vetted candidates.", cta: "Request staff", href: "/contact" },
   },
   government: {
@@ -350,7 +348,7 @@ export const SERVICE_PAGES = {
     checks: ["Interview", "Clearance", "Certifications", "References", "Background check"],
     checksNote: "Cleared up to TS/SCI with Full Scope Poly. 600+ DoD and IC placements.",
     terms: null,
-    proof: [["600+", "DoD and IC placements"], ["TS/SCI", "with Full Scope Poly"], ["300K+", "candidate profiles on file"]],
+    proof: [["600+", "DoD and IC placements"], ["TS/SCI", "with Full Scope Poly"], ["700K+", "candidate profiles on file"]],
     ask: { title: ["The specialist", "you need"], lead: "Tell us the role, the systems, and the clearance or certification it needs.", cta: "Request staff", href: "/contact" },
   },
 };
